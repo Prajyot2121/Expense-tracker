@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰Expense Tracker</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="Expense-tracker.css">
+    <link rel="shortcut icon" href="/image/Expense-tracker ss.jpeg" type="image/x-icon">
+</head>
+<body class="light-mode">
+    <div class="container">
+        
+        <header>
+            <div class="logo">Expense Tracker</div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <i class='bx bxs-moon' id="theme-icon"></i>
+            </button>
+        </header>
+
+        <div class="balance-card">
+            <h4>NET BALANCE (₹)</h4>
+            <p id="net-balance">₹0.00</p>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card income-card">
+                <h5>TOTAL INCOME (₹)</h5>
+                <p id="total-income">₹0.00</p>
+            </div>
+            <div class="summary-card expense-card">
+                <h5>TOTAL EXPENSES (₹)</h5>
+                <p id="total-expenses">₹0.00</p>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <h3>Add New Transaction</h3>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required value="">
+                    <small id="date-error"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g., Monthly Rent" required>
+                    <small id="description-error"></small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="type">Type</label>
+                    <select id="type" required>
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transportation</option>
+                        <option value="Bills">Bills & Utilities</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Amount (in Rupees)</label>
+                    <input type="number" id="amount" placeholder="50.00" step="0.01" required>
+                    <small id="amount-error"></small>
+                </div>
+                
+                <button type="submit" class="btn btn-add">
+                    <i class='bx bxs-plus-circle'></i> Add Transaction
+                </button>
+            </form>
+        </section>
+
+        <section class="transaction-section">
+            <div class="list-header">
+                <h3>Transaction History</h3>
+                <select id="category-filter">
+                    <option value="all">Filter by Category (All)</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transportation</option>
+                    <option value="Bills">Bills & Utilities</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <ul id="transaction-list">
+                </ul>
+        </section>
+
+    </div>
+
+    <script src="Expense-tracker.js"></script>
+</body>
+</html>
